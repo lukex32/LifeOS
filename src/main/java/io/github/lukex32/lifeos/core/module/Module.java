@@ -1,4 +1,4 @@
-package main.java.io.github.lukex32.lifeos.core.module;
+package io.github.lukex32.lifeos.core.module;
 
 public interface Module {
 
