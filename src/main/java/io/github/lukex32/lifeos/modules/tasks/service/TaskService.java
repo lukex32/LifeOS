@@ -27,11 +27,9 @@ public class TaskService {
     }
 
     public void completeTask(String id) {
-        repository.findById(id)
-                .ifPresentOrElse(
-                        Task::complete,
-                        () -> {
-                            throw new NoSuchElementException("No task with id " + id);
-                        });
+        Task task = repository.findById(id)
+                .orElseThrow(() -> new NoSuchElementException("No task with id " + id));
+        task.complete();
+        repository.save(task);
     }
 }

@@ -8,9 +8,13 @@ public class Task {
     private boolean completed;
 
     public Task(String title) {
-        this.id = UUID.randomUUID().toString();
+        this(UUID.randomUUID().toString(), title, false);
+    }
+
+     public Task(String id, String title, boolean completed) {
+        this.id = id;
         this.title = title;
-        completed = false;
+        this.completed = completed;
     }
 
     public String getTitle() {
