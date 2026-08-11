@@ -7,7 +7,10 @@ import io.github.lukex32.lifeos.core.user.model.User;
 
 public interface UserRepository {
     void save(User user);
-    Optional<User> findById(String id); 
+
+    Optional<User> findById(String id);
+
     List<User> findAll();
-    void delete(String id);   
-} 
+
+    void delete(String id);
+}

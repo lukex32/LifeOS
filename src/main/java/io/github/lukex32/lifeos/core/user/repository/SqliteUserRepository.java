@@ -43,13 +43,17 @@ public class SqliteUserRepository implements UserRepository {
                 INSERT INTO users (id, username, email, createdAt, lastLogIn) VALUES (?, ?, ?, ?, ?)
                 ON CONFLICT(id) DO UPDATE set username = excluded.username, email = excluded.email
                 """;
-        
-         try (PreparedStatement stmt = connection.prepareStatement(sql)) {
+
+        try (PreparedStatement stmt = connection.prepareStatement(sql)) {
             stmt.setString(1, user.getId());
             stmt.setString(2, user.getUsername());
             stmt.setString(3, user.getEmail());
-            stmt.setObject(4, user.getCreatedAt());
-            stmt.setObject(5, user.getLastLogIn());
+            stmt.setString(4, user.getCreatedAt().toString());
+            if (user.getLastLogIn() == null) {
+                stmt.setNull(5, java.sql.Types.VARCHAR);
+            } else {
+                stmt.setString(5, user.getLastLogIn().toString());
+            }
             stmt.executeUpdate();
         } catch (SQLException e) {
             throw new IllegalStateException("Failed to save user " + user.getId(), e);
@@ -96,6 +100,9 @@ public class SqliteUserRepository implements UserRepository {
     }
 
     private User mapRow(ResultSet rs) throws SQLException {
-        return new User(rs.getString("id"), rs.getString("username"), rs.getString("email"), LocalDateTime.parse(rs.getString("createdAt")), LocalDateTime.parse(rs.getString("lastLogIn")));
+        String lastLogInText = rs.getString("lastLogIn");
+        LocalDateTime lastLogIn = (lastLogInText == null) ? null : LocalDateTime.parse(lastLogInText);
+        return new User(rs.getString("id"), rs.getString("username"), rs.getString("email"),
+                LocalDateTime.parse(rs.getString("createdAt")), lastLogIn);
     }
 }
