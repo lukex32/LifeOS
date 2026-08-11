@@ -23,11 +23,11 @@ public class SqliteUserRepository implements UserRepository {
     private void createDatabaseIfNotExist() {
         String sql = """
                 CREATE TABLE IF NOT EXISTS users(
-                id TEXT PRIMARY KEY,
-                username TEXT NOT NULL,
-                email TEXT NOT NULL,
-                createdAt TEXT NOT NULL,
-                lastLogIn TEXT NOT NULL
+                    id TEXT PRIMARY KEY,
+                    username TEXT NOT NULL,
+                    email TEXT NOT NULL,
+                    createdAt TEXT NOT NULL,
+                    lastLogIn TEXT
                 )
                 """;
         try (PreparedStatement stmt = connection.prepareStatement(sql)) {
