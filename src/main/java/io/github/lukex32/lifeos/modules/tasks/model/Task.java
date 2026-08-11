@@ -11,7 +11,7 @@ public class Task {
         this(UUID.randomUUID().toString(), title, false);
     }
 
-     public Task(String id, String title, boolean completed) {
+    public Task(String id, String title, boolean completed) {
         this.id = id;
         this.title = title;
         this.completed = completed;
